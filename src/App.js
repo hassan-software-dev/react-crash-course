@@ -1,23 +1,48 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { Product } from "./components/Product";
+import { ProductList } from "./components/ProductList";
+
+const products = [
+  {
+    imageSrc: "images/iphone.png",
+    title: "iPhone 15 Pro",
+    specification: [
+      "A17 Pro chip with 6-core GPU",
+      "3x or 5x Telephoto camera",
+      "Up to 29 hours video playback",
+    ],
+    price: 999,
+  },
+  {
+    imageSrc: "images/airpods.png",
+    title: "AirPods Pro 2",
+    specification: [
+      "Noise Cancellation",
+      "Dust, sweat, and water resistant",
+      "Up to 6 hours of listening",
+    ],
+    price: 249,
+  },
+  {
+    imageSrc: "images/apple-watch.png",
+    title: "Apple Watch 9",
+    specification: [
+      "45mm or 41mm case size",
+      "Always-On Retina display",
+      "Up to 18 hours normal use",
+    ],
+    price: 399,
+  },
+];
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <ProductList>
+        {products.map((prod) => (
+          <Product key={prod.title} product={prod} />
+        ))}
+      </ProductList>
     </div>
   );
 }
